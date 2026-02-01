@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subscription Tracker - Credit Card Statement Analyzer</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Subscription Tracker</h1>
+            <p class="subtitle">Upload your credit card statements to identify recurring subscriptions</p>
+        </header>
+
+        <section class="api-key-section">
+            <label for="apiKey">OpenAI API Key:</label>
+            <input type="password" id="apiKey" placeholder="sk-..." />
+            <small>Your API key is stored locally and never sent to any server except OpenAI.</small>
+        </section>
+
+        <section class="upload-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <span class="drop-icon">📄</span>
+                    <p>Drag & drop your PDF statements here</p>
+                    <p class="or">or</p>
+                    <label class="file-input-label">
+                        Browse Files
+                        <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                    </label>
+                </div>
+            </div>
+            <div class="uploaded-files" id="uploadedFiles"></div>
+        </section>
+
+        <button class="analyze-btn" id="analyzeBtn" disabled>
+            <span class="btn-text">Analyze Statements</span>
+            <span class="btn-loader" hidden></span>
+        </button>
+
+        <section class="results-section" id="resultsSection" hidden>
+            <div class="tabs">
+                <button class="tab active" data-tab="subscriptions">Subscriptions</button>
+                <button class="tab" data-tab="burnrate">Burn Rate</button>
+                <button class="tab" data-tab="transactions">All Transactions</button>
+            </div>
+
+            <div class="tab-content active" id="subscriptions">
+                <h2>Identified Subscriptions</h2>
+                <div class="summary-cards">
+                    <div class="summary-card">
+                        <span class="card-value" id="totalMonthly">$0</span>
+                        <span class="card-label">Monthly Total</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-value" id="totalYearly">$0</span>
+                        <span class="card-label">Yearly Total</span>
+                    </div>
+                    <div class="summary-card">
+                        <span class="card-value" id="subCount">0</span>
+                        <span class="card-label">Active Subscriptions</span>
+                    </div>
+                </div>
+                <div class="subscriptions-list" id="subscriptionsList"></div>
+            </div>
+
+            <div class="tab-content" id="burnrate">
+                <h2>Monthly Burn Rate</h2>
+                <div class="chart-container">
+                    <canvas id="burnRateChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <div class="tab-content" id="transactions">
+                <h2>All Extracted Transactions</h2>
+                <div class="transactions-table-container">
+                    <table class="transactions-table" id="transactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Category</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay" hidden>
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p id="loadingText">Processing statements...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
