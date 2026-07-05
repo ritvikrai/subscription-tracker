@@ -63,7 +63,7 @@ function handleFiles(files) {
 function renderUploadedFiles() {
     uploadedFilesContainer.innerHTML = uploadedFiles.map((file, index) => `
         <div class="file-chip">
-            📄 ${file.name}
+            📄 ${escapeHtml(file.name)}
             <button onclick="removeFile(${index})">&times;</button>
         </div>
     `).join('');
